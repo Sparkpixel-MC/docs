@@ -11,21 +11,18 @@ export const zhNavbar = defineNavbarConfig([
   {
     text: '指南',
     items: [
-      { text: 'Towny 插件使用指南', items: [
-      { text: '详尽', link: '/guide/preview/Towny/Guide-Detailed/' },
-      { text: '简单', link: '/guide/preview/Towny/Guide-Simple/' },
-    ]},
+      { text: 'Towny 插件使用指南', link: '/guide/preview/Towny/Guide-Detailed/' },
       { text: 'MCMMO 游玩说明', link: '/guide/preview/mcmmo/' },
-      { text: '管理文档', link: '/admin/' }
-    ]
+      { text: '管理文档', link: '/admin/' },
+    ],
   },
   {
     text: '开源项目',
     items: [
+      { text: '项目列表', link: '/opensource/' },
       { text: 'AugmentFont-Tool', link: '/opensource/augment-font-tool/' },
-    ]
+    ],
   },
-
 ])
 
 export const enNavbar = defineNavbarConfig([
@@ -33,19 +30,16 @@ export const enNavbar = defineNavbarConfig([
   {
     text: 'Guide',
     items: [
-     { text: 'Towny Plugin Guide',  items: [
-      { text: 'Detailed', link: '/en/guide/preview/Towny/Guide-Detailed/' },
-      { text: 'Simple', link: '/en/guide/preview/Towny/Guide-Simple/' },] },
-    { text: 'MCMMO Gameplay Guide', link: '/en/guide/preview/mcmmo/' },
-    { text: 'Admin Docs', link: '/en/admin/' },
-    ]
+      { text: 'Towny Plugin User Guide', link: '/en/guide/preview/Towny/Guide-Detailed/' },
+      { text: 'MCMMO Gameplay Guide', link: '/en/guide/preview/mcmmo/' },
+      { text: 'Admin Docs', link: '/en/admin/' },
+    ],
   },
   {
     text: 'Open Source',
     items: [
+      { text: 'Projects', link: '/en/opensource/' },
       { text: 'AugmentFont-Tool', link: '/en/opensource/augment-font-tool/' },
-    ]
+    ],
   },
-
 ])
-

@@ -8,18 +8,16 @@ permalink: /opensource/
 
 # 开源项目
 
-这里收录 Sparkpixel 团队维护的开源项目。每个项目都配有完整的介绍与使用指南。
+这里收录 Sparkpixel 团队维护并对外开放源代码的项目。每个项目都配有完整的介绍与使用指南。
+
+左侧边栏按**项目 → 文档**组织：先选择一个项目，再展开阅读它的文档。
 
 ## 项目列表
 
-### [AugmentFont-Tool](/opensource/augment-font-tool/)
+| 项目 | 简介 | 文档 |
+| --- | --- | --- |
+| [AugmentFont-Tool](/opensource/augment-font-tool/) | 构建与维护位图字体图集的命令行工具：从 TTF/OTF 字体生成图集，并随源码变化自动补充缺失字形 | [介绍与使用指南](/opensource/augment-font-tool/) |
 
-一个用于构建与维护**位图字体图集**（一张 PNG 字形表 + 一份 JSON 描述文件）的命令行工具箱。它最初为维护 Java 应用程序的 GUI 位图字体而生，适用于任何采用相同图集布局的项目。
+## 参与贡献
 
-**核心能力：**
-
-- `regenerate` —— 从 TTF/OTF 字体全量重建图集
-- `augment` —— 扫描源码，自动追加缺失字形
-- `list-fonts` —— 列出可用于 CJK 渲染的系统字体
-
-👉 [查看 AugmentFont-Tool 介绍与使用指南](/opensource/augment-font-tool/)
+欢迎在对应项目的 GitHub 仓库中提交 Issue 或 Pull Request，具体链接见各项目的文档页。

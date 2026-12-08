@@ -1,3 +1,19 @@
+/** 导航栏：让所有菜单项使用同一种垂直居中方式，避免不同字体 / 屏幕下错位 */
+.vp-navbar-menu .navbar-menu-link {
+  display: flex;
+  align-items: center;
+  line-height: normal;
+}
+
+.vp-navbar-search .mini-search-button-container,
+.vp-navbar-search .mini-search-button-keys {
+  align-items: center;
+}
+
+.vp-navbar-search .mini-search-button-key {
+  margin-top: 0;
+}
+
 :root {
   /** 主题颜色 */
 

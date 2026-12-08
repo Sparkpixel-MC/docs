@@ -12,14 +12,10 @@
 import { webpackBundler } from '@vuepress/bundler-webpack'
 import { defineUserConfig } from 'vuepress'
 import { plumeTheme } from 'vuepress-theme-plume'
-import { copyCodePlugin } from '@vuepress/plugin-copy-code'
 import { copyrightPlugin } from '@vuepress/plugin-copyright'
-import { markdownContainerPlugin } from '@vuepress/plugin-markdown-container'
 import { markdownExtPlugin } from '@vuepress/plugin-markdown-ext'
-import { markdownHintPlugin } from '@vuepress/plugin-markdown-hint'
 import { markdownTabPlugin } from '@vuepress/plugin-markdown-tab'
 import { noticePlugin } from '@vuepress/plugin-notice'
-import { photoSwipePlugin } from '@vuepress/plugin-photo-swipe'
 import { registerComponentsPlugin } from '@vuepress/plugin-register-components'
 import { slimsearchPlugin } from '@vuepress/plugin-slimsearch'
 import { watermarkPlugin } from '@vuepress/plugin-watermark'
@@ -50,19 +46,6 @@ export default defineUserConfig({
   shouldPrefetch: false, // 站点较大，页面数量较多时，不建议启用
 
   plugins: [
-    copyCodePlugin({
-      selector: 'div[class*="language-"] pre',
-      locales: {
-        '/': {
-          copy: '复制代码',
-          copied: '已复制',
-        },
-        '/en/': {
-          copy: 'Copy Code',
-          copied: 'Copied',
-        },
-      },
-    }),
     copyrightPlugin({
       author: 'cdpyx',
       license: 'MIT',
@@ -81,18 +64,9 @@ export default defineUserConfig({
         },
       },
     }),
-    markdownContainerPlugin({ type: 'tip' }),
-    markdownContainerPlugin({ type: 'warning' }),
-    markdownContainerPlugin({ type: 'danger' }),
-    markdownContainerPlugin({ type: 'info' }),
-    markdownContainerPlugin({ type: 'details' }),
     markdownExtPlugin({
       code: true,
       tasklist: true,
-    }),
-    markdownHintPlugin({
-      hint: true,
-      alert: true,
     }),
     markdownTabPlugin({
       locales: {
@@ -106,23 +80,6 @@ export default defineUserConfig({
     }),
     noticePlugin({
       config: [],
-    }),
-    photoSwipePlugin({
-      selector: 'img:not(.item-image):not(.output-image):not(.any-planks-anim)',
-      locales: {
-        '/': {
-          close: '关闭',
-          download: '下载',
-          fullscreen: '全屏',
-          zoom: '缩放',
-        },
-        '/en/': {
-          close: 'Close',
-          download: 'Download',
-          fullscreen: 'Fullscreen',
-          zoom: 'Zoom',
-        },
-      },
     }),
     registerComponentsPlugin({
       componentsDir: 'docs/.vuepress/components',
@@ -161,6 +118,17 @@ export default defineUserConfig({
     },
 
     plugins: {
+      /* 以下插件由主题内置，不要在上方 plugins 中重复注册，否则样式会相互覆盖 */
+      copyCode: {
+        locales: {
+          '/': { copy: '复制代码', copied: '已复制' },
+          '/en/': { copy: 'Copy Code', copied: 'Copied' },
+        },
+      },
+      /* 排除合成表组件的物品图标，避免点击时弹出大图预览 */
+      photoSwipe: {
+        selector: 'img:not(.item-image):not(.output-image):not(.any-planks-anim)',
+      },
       git: true,
     },
 

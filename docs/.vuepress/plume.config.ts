@@ -32,7 +32,23 @@ const zhGuideDoc = defineCollection({
   dir: 'guide',
   linkPrefix: '/guide',
   title: '指南',
-  sidebar: 'auto',
+  // 侧边栏统一为：概述 + 可折叠分组 + 页面
+  sidebar: [
+    { text: '前言', link: '/guide/' },
+    {
+      text: '服务器玩法',
+      collapsed: false,
+      items: [
+        { text: 'Towny 插件使用指南', link: '/guide/preview/Towny/Guide-Detailed/' },
+        { text: 'MCMMO 游玩说明', link: '/guide/preview/mcmmo/' },
+      ],
+    },
+    {
+      text: '其他',
+      collapsed: true,
+      items: [{ text: '干锅烤金鱼', link: '/guide/dry-goldfish/' }],
+    },
+  ],
   tags: true,
 })
 
@@ -42,8 +58,12 @@ const zhOpenSourceDoc = defineCollection({
   linkPrefix: '/opensource',
   title: '开源项目',
   sidebar: [
-    { text: '项目列表', link: '/opensource/' },
-    { text: 'AugmentFont-Tool', link: '/opensource/augment-font-tool/' },
+    { text: '概述', link: '/opensource/' },
+    {
+      text: 'AugmentFont-Tool',
+      collapsed: false,
+      items: [{ text: '介绍与使用指南', link: '/opensource/augment-font-tool/' }],
+    },
   ],
   tags: true,
 })
@@ -55,11 +75,21 @@ const zhAdminDoc = defineCollection({
   title: '管理文档',
   sidebar: [
     { text: '概述', link: '/admin/' },
-    { text: 'VuePress 快速开始', link: '/admin/getting-started/' },
-    { text: 'Markdown 语法示例', link: '/admin/markdown/' },
-    { text: 'Minecraft 合成表组件', link: '/admin/custom-component/' },
-    { text: 'Minecraft 基础指南', link: '/admin/minecraft-basics/' },
-    { text: '前端开发实用技巧', link: '/admin/frontend-tips/' },
+    {
+      text: '站点维护',
+      collapsed: false,
+      items: [
+        { text: 'VuePress 快速开始', link: '/admin/getting-started/' },
+        { text: 'Markdown 语法示例', link: '/admin/markdown/' },
+        { text: 'Minecraft 合成表组件', link: '/admin/custom-component/' },
+        { text: '前端开发实用技巧', link: '/admin/frontend-tips/' },
+      ],
+    },
+    {
+      text: '游戏资料',
+      collapsed: false,
+      items: [{ text: 'Minecraft 基础指南', link: '/admin/minecraft-basics/' }],
+    },
   ],
 })
 
@@ -88,7 +118,23 @@ const enGuideDoc = defineCollection({
   linkPrefix: '/guide',
   title: 'Guide',
   link: '/guide/',
-  sidebar: 'auto',
+  // One convention for every section: overview + collapsible groups + pages
+  sidebar: [
+    { text: 'Introduction', link: '/en/guide/' },
+    {
+      text: 'Gameplay',
+      collapsed: false,
+      items: [
+        { text: 'Towny Plugin User Guide', link: '/en/guide/preview/Towny/Guide-Detailed/' },
+        { text: 'MCMMO Gameplay Guide', link: '/en/guide/preview/mcmmo/' },
+      ],
+    },
+    {
+      text: 'Other',
+      collapsed: true,
+      items: [{ text: 'Dry Pot Roasted Goldfish', link: '/en/guide/dry-goldfish/' }],
+    },
+  ],
 })
 
 const enOpenSourceDoc = defineCollection({
@@ -98,8 +144,12 @@ const enOpenSourceDoc = defineCollection({
   title: 'Open Source',
   link: '/opensource/',
   sidebar: [
-    { text: 'Projects', link: '/en/opensource/' },
-    { text: 'AugmentFont-Tool', link: '/en/opensource/augment-font-tool/' },
+    { text: 'Overview', link: '/en/opensource/' },
+    {
+      text: 'AugmentFont-Tool',
+      collapsed: false,
+      items: [{ text: 'Introduction & User Guide', link: '/en/opensource/augment-font-tool/' }],
+    },
   ],
 })
 
@@ -110,11 +160,21 @@ const enAdminDoc = defineCollection({
   title: 'Admin Docs',
   sidebar: [
     { text: 'Overview', link: '/en/admin/' },
-    { text: 'VuePress Quick Start', link: '/en/admin/getting-started/' },
-    { text: 'Markdown Syntax Examples', link: '/en/admin/markdown/' },
-    { text: 'Minecraft Crafting Table Component', link: '/en/admin/custom-component/' },
-    { text: 'Minecraft Basics', link: '/en/admin/minecraft-basics/' },
-    { text: 'Frontend Development Tips', link: '/en/admin/frontend-tips/' },
+    {
+      text: 'Site Maintenance',
+      collapsed: false,
+      items: [
+        { text: 'VuePress Quick Start', link: '/en/admin/getting-started/' },
+        { text: 'Markdown Syntax Examples', link: '/en/admin/markdown/' },
+        { text: 'Minecraft Crafting Table Component', link: '/en/admin/custom-component/' },
+        { text: 'Frontend Development Tips', link: '/en/admin/frontend-tips/' },
+      ],
+    },
+    {
+      text: 'Game Reference',
+      collapsed: false,
+      items: [{ text: 'Minecraft Basics', link: '/en/admin/minecraft-basics/' }],
+    },
   ],
 })
 

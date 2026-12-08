@@ -8,18 +8,16 @@ permalink: /en/opensource/
 
 # Open Source
 
-Open source projects maintained by the Sparkpixel team. Every project ships with a complete introduction and user guide.
+Open source projects maintained by the Sparkpixel team. Every project comes with a complete introduction and user guide.
+
+The left sidebar is organised as **project → document**: choose a project, then open its documentation.
 
 ## Projects
 
-### [AugmentFont-Tool](/en/opensource/augment-font-tool/)
+| Project | In short | Documentation |
+| --- | --- | --- |
+| [AugmentFont-Tool](/en/opensource/augment-font-tool/) | A command-line tool for building and maintaining bitmap font atlases: it renders an atlas from a TTF/OTF font and adds missing glyphs as your source code changes | [Introduction & User Guide](/en/opensource/augment-font-tool/) |
 
-A small command-line toolkit for building and maintaining **bitmap font atlases** — one PNG sheet plus one JSON descriptor with a tightly-cropped cell per glyph. It was built to maintain the GUI bitmap font of a Java application, and works for any project using the same atlas layout.
+## Contributing
 
-**Core commands:**
-
-- `regenerate` — rebuild the whole atlas from a TTF/OTF font
-- `augment` — scan sources and automatically append missing glyphs
-- `list-fonts` — list system fonts suitable for CJK rasterization
-
-👉 [Read the AugmentFont-Tool introduction and user guide](/en/opensource/augment-font-tool/)
+To report a problem or suggest a change, open an issue or pull request in the project's GitHub repository. Links are listed on each project's documentation page.
