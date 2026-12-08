@@ -184,6 +184,14 @@ export default defineUserConfig({
     search: { provider: 'local' },
 
     /**
+     * markdown 选项在创建插件时读取，早于 plume.config.ts 加载，
+     * 因此必须配置在本文件中（即不支持热更新），配置在 plume.config.ts 中不会生效
+     */
+    markdown: {
+      mermaid: true, // 启用 mermaid，用于渲染 ```mermaid 流程图
+    },
+
+    /**
      * Algolia DocSearch
      * 启用此搜索需要将 本地搜索 search 设置为 false
      * @see https://theme-plume.vuejs.press/config/plugins/search/#algolia-docsearch

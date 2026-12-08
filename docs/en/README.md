@@ -9,13 +9,13 @@ config:
     effect: lightning
     hero:
       name: Sparkpixel Wiki
-      tagline: Sparkpixel 帮助中心
+      tagline: Sparkpixel Help Center
       text: 
       actions:
         -
           theme: brand
           text: Wiki
-          link: /guide/
+          link: /en/guide/
         -
           theme: alt
           text: Github →

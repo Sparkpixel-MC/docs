@@ -1,5 +1,5 @@
 ---
-title: Towny Plugin User Guide(Detailed)
+title: Towny Plugin User Guide (Detailed)
 tags:
   - minecraft
   - towny
@@ -15,7 +15,7 @@ This article has been translated by AI and has not yet been manually proofread. 
 
 
 Towny is a land protection and town/nation simulation plugin that allows players to create, protect, and manage towns, own land, and form nations and alliances. This guide aims to comprehensively describe all the functions of the Towny plugin. The first part of the guide ("**Town Basics**") serves as an introduction to Towny, describing the initial steps of creating a town, how to purchase land, and various basic functions. Land protection and its configuration methods are described in the second part ("**Permissions**"). Other sections relate to all other functions of the Towny plugin, involving towns, nations, and settings provided by the plugin.
-##catalogue
+## Table of Contents
 [[toc]]
 
 
@@ -101,7 +101,7 @@ There is a limit on the number of territories a town can have at any time. This 
 
 
 
-Town Size
+### Town Size
 
 
 
@@ -131,7 +131,7 @@ In Towny, residents can manually transfer funds from their balance to the town b
 
 In a nation, the above command can only be used on your town's home chunk or bank plot.
 
- :::
+:::
 
 Generally, it is **important** to consider town upkeep when <u>planning a town</u>. A very large town with unnecessary territories will be unnecessarily expensive compared to a smaller, well-organized town.
 
@@ -189,7 +189,7 @@ Generally, your town can join a nation after being <u>invited</u>. The mayor can
 
 On the other hand, if you don't want to join other nations, you can also create your own nation! Creating and managing nations will be introduced later in this guide (this section is to be completed)
 
- :::
+:::
 
 Each plot has permissions, which <u>allow or deny</u> certain players from performing certain actions in it. In wilderness chunks, all permissions are enabled for every player on the server, and this cannot be changed. Permissions are the reason why Towny as a plugin can protect your buildings, chests, etc. within towns. Correctly configuring the permissions of town plots is important so that only those you want to access the town plot can have these permissions.
 
@@ -213,6 +213,13 @@ The permission types, permission levels, and permission categories are explained
 
 Each of the 4 permission types is related to different actions.
 
+| Type | Description |
+|------|------|
+| **Build** | Placing/destroying blocks |
+| **Destroy** | Destroying blocks |
+| **Switch** | Operating doors, levers, buttons, etc. |
+| **ItemUse** | Using containers, beds, signs, etc. |
+
 
 
 ###### Permission Levels
@@ -223,7 +230,6 @@ Permission levels are similar to the concept of groups, and they have a hierarch
 
 Town permission levels apply to unowned town plots:
 - Mayor (M)
-- Vice Mayor (A)
 - Assistant (s)
 - Resident (r)
 - Ally (a)
@@ -234,7 +240,6 @@ Town permission levels apply to unowned town plots:
 Plot permission levels apply to resident plots:
 - Plot Owner (f)
 - Mayor (M)
-- Vice Mayor (A)
 - Assistant (s)
 - Resident (r)
 - Ally (a)
@@ -371,19 +376,14 @@ This section is to be completed
 
 :::
 
-- Mayor:
+Town ranks on this server:
 
-- Donor:
-
-- Sheriff:
-
-- Assistant:
-
-Certain ranks have **unique powers**:
-
-- Tax Exempt: Exempt from town taxes
-
-- Admin: Has all town permissions
+| Rank | Powers |
+|------|------|
+| **Mayor** | Tax exempt, access to all town commands |
+| **Assistant** | Tax exempt (town only), claiming chunks, inviting players, changing plot permissions, setting public status, assigning ranks |
+| **Sponsor** | Tax exempt, claiming chunks, changing plot permissions, inviting players |
+| **VIP** | Tax exempt |
 
 
 
@@ -391,7 +391,7 @@ Certain ranks have **unique powers**:
 
 
 
-You can set a custom message for your town, called the town board. Use `/t set board (message)"` to change your town's **town board**.
+You can set a custom message for your town, called the town board. Use `/t set board (message)` to change your town's **town board**.
 
 
 
@@ -429,7 +429,7 @@ You can use `/t set spawncost (price)` to set the **cost** for **outsiders** to 
 
 Residents, nation members, and ally members of the town do not pay this town spawn cost. Spawn cost funds are <u>transferred</u> from the teleporting player's balance to the town bank.
 
-In Towny-only, players can use `t spawn (town name)` to teleport to the town spawn point of a public town.
+In Towny, players can use `/t spawn (town name)` to teleport to the town spawn point of a public town.
 
 
 
@@ -503,25 +503,19 @@ To set the plot type of an unowned town plot in your town, use `/plot set (plot 
 
 
 
-Plot types:
+Plot types on this server:
 
-- default - Default plot
-
-- shop - Shop plot
-
-- embassy - Embassy plot
-
-- arena - Arena plot
-
-- wilds - Wilderness plot
-
-- farm - Farm plot
-
-- bank - Bank plot
-
-- *jail* - *Jail plot*
-
-- inn - Inn plot
+| Type | Command | Features |
+|------|------|------|
+| **Default** | `/plot set default` | Ordinary plot; can be sold directly with `/plot forsale` |
+| **Shop** | `/plot set shop` | Extra shop tax can be set; the mayor can set a default price with `/town set shopprice` |
+| **Arena** | `/plot set arena` | Forces PvP and friendly fire on; disables health regeneration; items lose no durability |
+| **Embassy** | `/plot set embassy` | Extra embassy tax can be set; the mayor can reclaim it at any time; ownership is kept after leaving the town; can be converted to a shop |
+| **Wilds** | `/plot set wilds` | Allows breaking specific blocks (ores, trees, etc.); see the list with `/towny wildsblocks` |
+| **Inn** | `/plot set inn` | Anyone (except enemies) can use beds to set respawn points |
+| **Jail** | `/plot set jail` | ⚠️ Jail functionality is disabled on this server |
+| **Farm** | `/plot set farm` | Only planting/breaking crop blocks is allowed; animals may be killed; see the list with `/towny allowedblocks` |
+| **Bank** | `/plot set bank` | Restricts bank deposits/withdrawals; has no practical effect on this server |
 
 
 
@@ -665,9 +659,21 @@ To prevent the above caveat explained by the asterisk, it is strongly recommende
 
 
 
-## Advanced Commands
+## Server-Specific Configuration
 
-- `res toggle MODE`
+| Item | Value |
+|------|------|
+| Creating a town | 5,000 coins |
+| Creating a nation | 50,000 coins |
+| Claiming an adjacent chunk | From 1,000 coins, +10% per chunk, up to 150% |
+| Claiming an outpost | 5,000 coins each, maximum of 4 |
+| Buying bonus claim chunks | 100 coins per chunk (up to +999) |
+| Daily town upkeep | `5 × number of chunks` coins/day, capped at 500 |
+| Daily nation upkeep | `100 × number of towns` coins/day |
 
-- `t claim`
+---
+
+:::tip
+Planning your territory wisely, controlling taxes, and making good use of the permission system are the keys to building a prosperous town.
+:::
 

@@ -4,7 +4,7 @@ tags:
   - minecraft
   - vue
 createTime: 2026/01/01 01:04:50
-permalink: /admin/preview/custom-component/
+permalink: /admin/custom-component/
 ---
 
 # Minecraft 合成表组件
@@ -26,8 +26,9 @@ permalink: /admin/preview/custom-component/
 ### 合成木棍
 
 <crafting-table
-  :recipe="['', 'oak_planks', '', '', '', '', '', '', '']"
+  :recipe="['', 'oak_planks', '', '', 'oak_planks', '', '', '', '']"
   output="stick"
+  :output-count="4"
   :item-names="{ 'oak_planks': '橡木木板', 'stick': '木棍' }"
 />
 
@@ -54,8 +55,9 @@ permalink: /admin/preview/custom-component/
 
 ```vue
 <crafting-table
-  :recipe="['oak_planks', 'oak_planks', '', '', '', '', '', '', '']"
+  :recipe="['', 'oak_planks', '', '', 'oak_planks', '', '', '', '']"
   output="stick"
+  :output-count="4"
   :item-names="{ 'oak_planks': '橡木木板', 'stick': '木棍' }"
 />
 ```

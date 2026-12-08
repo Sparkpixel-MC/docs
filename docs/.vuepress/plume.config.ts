@@ -36,9 +36,38 @@ const zhGuideDoc = defineCollection({
   tags: true,
 })
 
+const zhOpenSourceDoc = defineCollection({
+  type: 'doc',
+  dir: 'opensource',
+  linkPrefix: '/opensource',
+  title: '开源项目',
+  sidebar: [
+    { text: '项目列表', link: '/opensource/' },
+    { text: 'AugmentFont-Tool', link: '/opensource/augment-font-tool/' },
+  ],
+  tags: true,
+})
+
+const zhAdminDoc = defineCollection({
+  type: 'doc',
+  dir: 'admin',
+  linkPrefix: '/admin',
+  title: '管理文档',
+  sidebar: [
+    { text: '概述', link: '/admin/' },
+    { text: 'VuePress 快速开始', link: '/admin/getting-started/' },
+    { text: 'Markdown 语法示例', link: '/admin/markdown/' },
+    { text: 'Minecraft 合成表组件', link: '/admin/custom-component/' },
+    { text: 'Minecraft 基础指南', link: '/admin/minecraft-basics/' },
+    { text: '前端开发实用技巧', link: '/admin/frontend-tips/' },
+  ],
+})
+
 const zhCollections = defineCollections([
   zhBlog,
   zhGuideDoc,
+  zhOpenSourceDoc,
+  zhAdminDoc,
 ])
 
 const enBlog = defineCollection({
@@ -53,14 +82,6 @@ const enBlog = defineCollection({
   pagination: 15,
 })
 
-const enDemoDoc = defineCollection({
-  type: 'doc',
-  dir: 'demo',
-  linkPrefix: '/demo',
-  title: 'Demo',
-  sidebar: ['', 'foo', 'bar'],
-})
-
 const enGuideDoc = defineCollection({
   type: 'doc',
   dir: 'guide',
@@ -70,10 +91,38 @@ const enGuideDoc = defineCollection({
   sidebar: 'auto',
 })
 
+const enOpenSourceDoc = defineCollection({
+  type: 'doc',
+  dir: 'opensource',
+  linkPrefix: '/opensource',
+  title: 'Open Source',
+  link: '/opensource/',
+  sidebar: [
+    { text: 'Projects', link: '/en/opensource/' },
+    { text: 'AugmentFont-Tool', link: '/en/opensource/augment-font-tool/' },
+  ],
+})
+
+const enAdminDoc = defineCollection({
+  type: 'doc',
+  dir: 'admin',
+  linkPrefix: '/admin',
+  title: 'Admin Docs',
+  sidebar: [
+    { text: 'Overview', link: '/en/admin/' },
+    { text: 'VuePress Quick Start', link: '/en/admin/getting-started/' },
+    { text: 'Markdown Syntax Examples', link: '/en/admin/markdown/' },
+    { text: 'Minecraft Crafting Table Component', link: '/en/admin/custom-component/' },
+    { text: 'Minecraft Basics', link: '/en/admin/minecraft-basics/' },
+    { text: 'Frontend Development Tips', link: '/en/admin/frontend-tips/' },
+  ],
+})
+
 const enCollections = defineCollections([
   enBlog,
-  enDemoDoc,
   enGuideDoc,
+  enOpenSourceDoc,
+  enAdminDoc,
 ])
 
 /**

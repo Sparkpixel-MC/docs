@@ -19,7 +19,13 @@ export const zhNavbar = defineNavbarConfig([
       { text: '管理文档', link: '/admin/' }
     ]
   },
- 
+  {
+    text: '开源项目',
+    items: [
+      { text: 'AugmentFont-Tool', link: '/opensource/augment-font-tool/' },
+    ]
+  },
+
 ])
 
 export const enNavbar = defineNavbarConfig([
@@ -31,8 +37,15 @@ export const enNavbar = defineNavbarConfig([
       { text: 'Detailed', link: '/en/guide/preview/Towny/Guide-Detailed/' },
       { text: 'Simple', link: '/en/guide/preview/Towny/Guide-Simple/' },] },
     { text: 'MCMMO Gameplay Guide', link: '/en/guide/preview/mcmmo/' },
+    { text: 'Admin Docs', link: '/en/admin/' },
     ]
   },
-  
+  {
+    text: 'Open Source',
+    items: [
+      { text: 'AugmentFont-Tool', link: '/en/opensource/augment-font-tool/' },
+    ]
+  },
+
 ])
 

@@ -1,11 +1,11 @@
 ---
-title: Towny 插件使用指南（简要）
+title: Towny Plugin User Guide (Simple)
 tags:
   - minecraft
   - towny
   - simple
   - Guide
-permalink: /guide/preview/Towny/Guide-Simple/
+permalink: /en/guide/preview/Towny/Guide-Simple/
 writer: Azureheru
 createTime: 2026/02/04 15:57:08
 ---
@@ -14,9 +14,9 @@ createTime: 2026/02/04 15:57:08
 
 **Towny** is a **land protection** and **town/nation simulation** plugin that allows players to create, protect, and manage their own territories and communities.
 :::tip
-💡 **提示**：以下命令中 `town` 可缩写为 `t`，`nation` 可缩写为 `n`，`resident` 可缩写为 `res`。  
-游戏中输入 ` /townygui ` 可打开快速配置界面。  
-领地按 **区块**（chunk）进行保护，按下 `F3+G` 可显示区块边界。
+💡 **Tip**: In the commands below, `town` can be shortened to `t`, `nation` to `n`, and `resident` to `res`.  
+In game, type ` /townygui ` to open the quick configuration GUI.  
+Land is protected by **chunks**; press `F3+G` to display chunk borders.
 :::
 
 ## Table of Contents
@@ -58,12 +58,12 @@ createTime: 2026/02/04 15:57:08
 
 ---
 
-## 传送与传送点
+## Teleportation and Spawn Points
 
-- **传送到城镇**：` /town spawn <城镇名> `（省略名称则传送到自己所属城镇）  
-- **设置传送点**：` /town set spawn `  
-  - 传送点必须位于 **HOME 区块** 内  
-  - 修改 HOME 区块：` /town set homeblock `（在目标区块执行）
+- **Teleport to a town**: ` /town spawn <town name> ` (omit the name to teleport to your own town)  
+- **Set the spawn point**: ` /town set spawn `  
+  - The spawn point must be inside the **HOME chunk**  
+  - Move the HOME chunk: ` /town set homeblock ` (run it while standing in the target chunk)
 
 ---
 
@@ -89,15 +89,15 @@ createTime: 2026/02/04 15:57:08
 
 ---
 
-## 城镇设置
+## Town Settings
 
-### 公开性设置
-- ` /town toggle public ` —— 切换城镇是否允许**外部玩家传送**  
-- ` /town toggle open ` —— 切换城镇是否允许**任何人自由加入**
+### Visibility Settings
+- ` /town toggle public ` — Toggle whether **outside players** may teleport to the town  
+- ` /town toggle open ` — Toggle whether **anyone** may freely join the town
 
-### 权限管理
-- ` /town toggle <权限名> ` —— 修改城镇公共权限（如 `pvp`, `explosion`, `fire` 等）  
-  示例：` /town toggle pvp ` 可开启/关闭城镇内 PvP
+### Permission Management
+- ` /town toggle <permission> ` — Change a town's public permission (e.g. `pvp`, `explosion`, `fire`, etc.)  
+  Example: ` /town toggle pvp ` turns PvP inside the town on/off
 
 ---
 #### Appendix 1

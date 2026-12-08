@@ -30,7 +30,7 @@ Minecraft 是一款沙盒建造游戏，玩家可以在一个由方块组成的�
 ### 工具制作
 
 <crafting-table
-  :recipe="['oak_planks', 'oak_planks', '', 'oak_planks', 'stick', '', '', 'stick', '']"
+  :recipe="['oak_planks', 'oak_planks', 'oak_planks', '', 'stick', '', '', 'stick', '']"
   output="wooden_pickaxe"
   :item-names="{ 'oak_planks': '橡木木板', 'stick': '木棍', 'wooden_pickaxe': '木镐' }"
 />

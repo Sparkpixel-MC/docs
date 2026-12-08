@@ -15,7 +15,7 @@ This article has been translated by AI and has not yet been manually proofread. 
 The `MCMMO` plugin provides players with **leveling up**, **special skills**, **rare items**, **new mechanics**, and **deeper PvP experience**, giving Minecraft **MMORPG-style gameplay fun**.
 
 ---
-##catalogue
+## Table of Contents
 [[toc]]
 ## Common Commands
 
@@ -56,7 +56,7 @@ The `MCMMO` plugin provides players with **leveling up**, **special skills**, **
 ### **Swords** (swords)
 - **Experience Gain**: Attack monsters or players with a sword
 - **Passive Skills**:
-  - **Serrated Strikes**: Causes enemies to take damage every 2 seconds until death or effect ends
+  - **Bleed**: Causes enemies to take damage every 2 seconds until death or effect ends
   - **Sword Limit Break**: Increase damage
   - **Piercing**: Increase damage
 - **Active Skills**:
@@ -118,9 +118,9 @@ The `MCMMO` plugin provides players with **leveling up**, **special skills**, **
 ### **Woodcutting** (woodcutting)
 - **Experience Gain**: Break wood-type blocks
 - **Passive Skills**:
-  - **Leaf Blower**: Obtain extra drops when using **Tree Feller**
+  - **Nature's Bounty**: Obtain extra drops when using **Tree Feller**
   - **Double Drops** / **Harvest**: Increase wood drop quantity
-  - **Nature's Bounty**: Can instantly break leaves when holding an axe
+  - **Leaf Blower**: Can instantly break leaves when holding an axe
 - **Active Skills**:
   - **Tree Feller**: Automatically destroys the entire tree when chopping the trunk
 
@@ -139,7 +139,7 @@ The `MCMMO` plugin provides players with **leveling up**, **special skills**, **
 - **Experience Gain**: Use a pickaxe to mine ore-type blocks
 - **Passive Skills**:
   - **Bigger Bombs**: Expand TNT explosion range
-  - **Blast Mining**: Reduce TNT damage taken by yourself
+  - **Demolitions Expertise**: Reduce TNT damage taken by yourself
   - **Double Drops** / **Mother Lode**: Increase ore drop quantity
 - **Active Skills**:
   - **Blast Mining**: Sneak + right-click TNT with flint and steel to detonate remotely, instantly obtaining surrounding ores
@@ -175,7 +175,7 @@ The `MCMMO` plugin provides players with **leveling up**, **special skills**, **
 ### **Herbalism** (herbalism)
 - **Experience Gain**: Harvest plants (such as wheat, carrots, mushrooms, etc.)
 - **Passive Skills**:
-  - **Double Drops** / **Green Terra**: Increase crop drop quantity
+  - **Double Drops** / **Verdant Blessing**: Increase crop drop quantity
   - **Farmer's Diet**: Increase saturation gained from eating crops
   - **Hylian Luck**: Has a chance to obtain rare items when breaking specific plants with a sword
   - **Green Thumb**: Can convert dirt to mycelium
@@ -193,8 +193,9 @@ The `MCMMO` plugin provides players with **leveling up**, **special skills**, **
   - **Fast Food Service**: Wolf has a chance to recover health when attacking
   - **Gore**: Wolf attacks may cause enemies to **bleed**
   - **Holy Hound**: Wolf recovers health when taking magic damage
-  - **Shockproof**: Wolf attacks cause knockback
+  - **Fierce Strike**: Wolf attacks cause knockback
   - **Sharp Claws**: Increase wolf damage
+  - **Shockproof**: Reduces explosion damage taken by the wolf
   - **Thick Fur**: Reduce wolf damage taken and provide fire resistance
 - **Active Skills**:
   - **Call of the Wild**: Sneak + left-click with bone (wolf)/fish (cat) to summon a tamed animal at current location
