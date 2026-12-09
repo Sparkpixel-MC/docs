@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunksparkpixel_server_wiki=self.webpackChunksparkpixel_server_wiki||[]).push([[4202],{4202(e,r,s){s.d(r,{createArchitectureServices:()=>i.b});var i=s(9117);s(2449),s(6337),s(950),s(746),s(1467)}}]);
