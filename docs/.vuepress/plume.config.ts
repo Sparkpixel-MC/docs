@@ -68,36 +68,43 @@ const zhOpenSourceDoc = defineCollection({
   tags: true,
 })
 
-const zhAdminDoc = defineCollection({
-  type: 'doc',
-  dir: 'admin',
-  linkPrefix: '/admin',
-  title: '管理文档',
-  sidebar: [
-    { text: '概述', link: '/admin/' },
-    {
-      text: '站点维护',
-      collapsed: false,
-      items: [
-        { text: 'VuePress 快速开始', link: '/admin/getting-started/' },
-        { text: 'Markdown 语法示例', link: '/admin/markdown/' },
-        { text: 'Minecraft 合成表组件', link: '/admin/custom-component/' },
-        { text: '前端开发实用技巧', link: '/admin/frontend-tips/' },
-      ],
-    },
-    {
-      text: '游戏资料',
-      collapsed: false,
-      items: [{ text: 'Minecraft 基础指南', link: '/admin/minecraft-basics/' }],
-    },
-  ],
-})
+/**
+ * “管理文档”板块已整体下线（页面不参与构建，部署站点不显示）。
+ * 文件保留在 docs/admin/ 与 docs/en/admin/ 目录中；
+ * 同时 config.ts 的 pagePatterns 排除了这两个目录。
+ * 如需恢复上线：取消下方注释，并在 navbar.ts 中重新加入导航入口。
+ *
+ * const zhAdminDoc = defineCollection({
+ *   type: 'doc',
+ *   dir: 'admin',
+ *   linkPrefix: '/admin',
+ *   title: '管理文档',
+ *   sidebar: [
+ *     { text: '概述', link: '/admin/' },
+ *     {
+ *       text: '站点维护',
+ *       collapsed: false,
+ *       items: [
+ *         { text: 'VuePress 快速开始', link: '/admin/getting-started/' },
+ *         { text: 'Markdown 语法示例', link: '/admin/markdown/' },
+ *         { text: 'Minecraft 合成表组件', link: '/admin/custom-component/' },
+ *         { text: '前端开发实用技巧', link: '/admin/frontend-tips/' },
+ *       ],
+ *     },
+ *     {
+ *       text: '游戏资料',
+ *       collapsed: false,
+ *       items: [{ text: 'Minecraft 基础指南', link: '/admin/minecraft-basics/' }],
+ *     },
+ *   ],
+ * })
+ */
 
 const zhCollections = defineCollections([
   zhBlog,
   zhGuideDoc,
   zhOpenSourceDoc,
-  zhAdminDoc,
+  // zhAdminDoc 已下线，见上方注释
 ])
 
 const enBlog = defineCollection({
@@ -153,43 +160,47 @@ const enOpenSourceDoc = defineCollection({
   ],
 })
 
-const enAdminDoc = defineCollection({
-  type: 'doc',
-  dir: 'admin',
-  linkPrefix: '/admin',
-  title: 'Admin Docs',
-  sidebar: [
-    { text: 'Overview', link: '/en/admin/' },
-    {
-      text: 'Site Maintenance',
-      collapsed: false,
-      items: [
-        { text: 'VuePress Quick Start', link: '/en/admin/getting-started/' },
-        { text: 'Markdown Syntax Examples', link: '/en/admin/markdown/' },
-        { text: 'Minecraft Crafting Table Component', link: '/en/admin/custom-component/' },
-        { text: 'Frontend Development Tips', link: '/en/admin/frontend-tips/' },
-      ],
-    },
-    {
-      text: 'Game Reference',
-      collapsed: false,
-      items: [{ text: 'Minecraft Basics', link: '/en/admin/minecraft-basics/' }],
-    },
-  ],
-})
+/**
+ * “Admin Docs”板块已整体下线，见 zhAdminDoc 处的注释。
+ *
+ * const enAdminDoc = defineCollection({
+ *   type: 'doc',
+ *   dir: 'admin',
+ *   linkPrefix: '/admin',
+ *   title: 'Admin Docs',
+ *   sidebar: [
+ *     { text: 'Overview', link: '/en/admin/' },
+ *     {
+ *       text: 'Site Maintenance',
+ *       collapsed: false,
+ *       items: [
+ *         { text: 'VuePress Quick Start', link: '/en/admin/getting-started/' },
+ *         { text: 'Markdown Syntax Examples', link: '/en/admin/markdown/' },
+ *         { text: 'Minecraft Crafting Table Component', link: '/en/admin/custom-component/' },
+ *         { text: 'Frontend Development Tips', link: '/en/admin/frontend-tips/' },
+ *       ],
+ *     },
+ *     {
+ *       text: 'Game Reference',
+ *       collapsed: false,
+ *       items: [{ text: 'Minecraft Basics', link: '/en/admin/minecraft-basics/' }],
+ *     },
+ *   ],
+ * })
+ */
 
 const enCollections = defineCollections([
   enBlog,
   enGuideDoc,
   enOpenSourceDoc,
-  enAdminDoc,
+  // enAdminDoc 已下线，见上方注释
 ])
 
 /**
  * @see https://theme-plume.vuejs.press/config/theme/
  */
 export default defineThemeConfig({
-  logo: 'https://theme-plume.vuejs.press/plume.png',
+  logo: '/logo.svg',
 
   appearance: true,  // 配置 深色模式
 
@@ -229,7 +240,7 @@ export default defineThemeConfig({
        * @see https://theme-plume.vuejs.press/config/theme/#profile
        */
       profile: {
-        avatar: 'https://theme-plume.vuejs.press/plume.png',
+        avatar: '/logo.svg',
         name: 'Sparkpixel Server Wiki',
         description: 'Sparkpixel Server Helpful Docs',
         // circle: true,
@@ -256,7 +267,7 @@ export default defineThemeConfig({
        * @see https://theme-plume.vuejs.press/config/theme/#profile
        */
       profile: {
-        avatar: 'https://theme-plume.vuejs.press/plume.png',
+        avatar: '/logo.svg',
         name: 'Sparkpixel Server Wiki',
         description: 'Sparkpixel Server Helpful Docs',
         // circle: true,

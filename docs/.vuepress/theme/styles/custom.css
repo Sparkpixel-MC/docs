@@ -1,4 +1,12 @@
-/** 导航栏：让所有菜单项使用同一种垂直居中方式，避免不同字体 / 屏幕下错位 */
+/* ==========================================================================
+   Sparkpixel Wiki — 全站 UI 主题定制
+   由 client.ts 引入，加载于主题样式之后。
+   设计语言："spark blue" 品牌色 + 冷灰中性表面（亮 / 暗两套）
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   0. 原有修复：导航栏统一垂直居中方式，避免不同字体 / 屏幕下错位
+   -------------------------------------------------------------------------- */
 .vp-navbar-menu .navbar-menu-link {
   display: flex;
   align-items: center;
@@ -14,53 +22,386 @@
   margin-top: 0;
 }
 
+/* --------------------------------------------------------------------------
+   1. 设计令牌：品牌色 / 表面色 / 文本色（亮色）
+   -------------------------------------------------------------------------- */
 :root {
-  /** 主题颜色 */
+  /* 品牌色：spark blue（1 = 链接与文本，2 = 悬停，3 = 实底）
+     1 号色在白底 / 浅灰底 / 提示框底上的对比度均 ≥ 4.5:1（WCAG AA） */
+  --vp-c-brand-1: #0a67ba;
+  --vp-c-brand-2: #0b5aa3;
+  --vp-c-brand-3: #0a67ba;
+  --vp-c-brand-soft: rgba(61, 156, 235, 0.14);
 
-  /*
-  --vp-c-brand-1: #5086a1;
-  --vp-c-brand-2: #6aa1b7;
-  --vp-c-brand-3: #8cccd5;
-  --vp-c-brand-soft: rgba(131, 208, 218, 0.314);
-  */
+  /* 表面色：略带冷调的中性灰 */
+  --vp-c-bg: #ffffff;
+  --vp-c-bg-alt: #f6f8fb;
+  --vp-c-bg-elv: #ffffff;
+  --vp-c-bg-soft: #f6f8fb;
+  --vp-c-bg-safe: #f8fafd;
 
-  /** 背景颜色 */
+  /* 边框与分隔 */
+  --vp-c-border: #d9dfe7;
+  --vp-c-divider: #e5e9ef;
+  --vp-c-gutter: #e5e9ef;
 
-  /*
-  --vp-c-bg: #fff;
-  --vp-c-bg-alt: #f6f6f7;
-  --vp-c-bg-elv: #fff;
-  --vp-c-bg-soft: #f6f6f7;
-  */
+  /* 灰阶（用于悬停底色 / 默认容器） */
+  --vp-c-gray-1: #dde3ea;
+  --vp-c-gray-2: #e4e9f0;
+  --vp-c-gray-3: #eaeef4;
+  --vp-c-gray-soft: rgba(96, 116, 145, 0.12);
 
-  /** 文本颜色 */
+  /* 文本色 */
+  --vp-c-text-1: rgba(23, 30, 43, 0.96);
+  --vp-c-text-2: rgba(30, 39, 55, 0.76);
+  --vp-c-text-3: rgba(35, 45, 62, 0.54);
 
-  /*
-  --vp-c-text-1: rgba(60, 60, 67);
-  --vp-c-text-2: rgba(60, 60, 67, 0.78);
-  --vp-c-text-3: rgba(60, 60, 67, 0.56);
-  */
+  /* 组件级令牌 */
+  --vp-nav-bg-color: rgba(255, 255, 255, 0.76);
+  --vp-sidebar-bg-color: var(--vp-c-bg);
+  --vp-code-bg: rgba(61, 156, 235, 0.09);
+  --vp-code-block-bg: var(--vp-c-bg-safe);
+
+  /* 按钮固定使用深色实底，保证白色文字对比度 ≥ 4.5:1 */
+  --vp-button-brand-bg: var(--vp-c-brand-1);
+  --vp-button-brand-hover-bg: var(--vp-c-brand-2);
+  --vp-button-brand-active-bg: var(--vp-c-brand-2);
+
+  /* 首页 Hero 标题渐变 */
+  --vp-bg-home-hero-name: linear-gradient(
+    300deg,
+    #9ed6ff 10%,
+    #e8f4ff 45%,
+    #58aaf1 90%
+  );
+
+  --vp-font-family-mono:
+    "JetBrains Mono", "Cascadia Code", ui-monospace, "Menlo", "Monaco",
+    "Consolas", "Liberation Mono", "Courier New", monospace;
 }
 
-/** 深色模式 */
+/* 深色模式 */
 [data-theme="dark"] {
-  /*
-  --vp-c-brand-1: #8cccd5;
-  --vp-c-brand-2: #6aa1b7;
-  --vp-c-brand-3: #5086a1;
-  --vp-c-brand-soft: rgba(131, 208, 218, 0.314);
-  */
+  /* 品牌色（暗色下反转明暗：1 最亮用于文本） */
+  --vp-c-brand-1: #6cb8f2;
+  --vp-c-brand-2: #3d9ceb;
+  --vp-c-brand-3: #0d6cb5;
+  --vp-c-brand-soft: rgba(61, 156, 235, 0.17);
 
-  /*
-  --vp-c-bg: #1b1b1f;
-  --vp-c-bg-alt: #161618;
-  --vp-c-bg-elv: #202127;
-  --vp-c-bg-soft: #202127;
-  */
+  /* 表面色：偏蓝的炭黑，与品牌色呼应 */
+  --vp-c-bg: #15181e;
+  --vp-c-bg-alt: #111419;
+  --vp-c-bg-elv: #1c2028;
+  --vp-c-bg-soft: #1c2028;
+  --vp-c-bg-safe: #10141b;
 
-  /*
-  --vp-c-text-1: rgba(255, 255, 245, 0.86);
-  --vp-c-text-2: rgba(235, 235, 245, 0.6);
-  --vp-c-text-3: rgba(235, 235, 245, 0.38);
-  */
+  /* 边框与分隔 */
+  --vp-c-border: #39414d;
+  --vp-c-divider: #282e37;
+  --vp-c-gutter: #0e1117;
+
+  /* 灰阶 */
+  --vp-c-gray-1: #39414d;
+  --vp-c-gray-2: #2e3540;
+  --vp-c-gray-3: #252b34;
+  --vp-c-gray-soft: rgba(122, 142, 172, 0.14);
+
+  /* 文本色 */
+  --vp-c-text-1: rgba(238, 241, 247, 0.92);
+  --vp-c-text-2: rgba(230, 235, 244, 0.64);
+  --vp-c-text-3: rgba(230, 235, 244, 0.42);
+
+  /* 组件级令牌 */
+  --vp-nav-bg-color: rgba(21, 24, 30, 0.76);
+  --vp-sidebar-bg-color: var(--vp-c-bg);
+  --vp-code-bg: rgba(108, 184, 242, 0.12);
+  --vp-code-block-bg: var(--vp-c-bg-safe);
+
+  /* 暗色下 1 号色是浅色，不能直接做按钮底色 */
+  --vp-button-brand-bg: #0d6cb5;
+  --vp-button-brand-hover-bg: #0f7ac9;
+  --vp-button-brand-active-bg: #0d6cb5;
+}
+
+/* --------------------------------------------------------------------------
+   2. 基础体验：滚动 / 选区 / 焦点 / 滚动条
+   -------------------------------------------------------------------------- */
+html {
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background-color: rgba(61, 156, 235, 0.28);
+}
+
+/* 细圆角滚动条（webkit 内核） */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--vp-c-gray-1);
+  border: 2px solid transparent;
+  border-radius: 6px;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--vp-c-brand-soft);
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* --------------------------------------------------------------------------
+   3. 导航栏：毛玻璃效果
+   只能加在 .vp-navbar 上，不能加在 .vp-nav 上：
+   backdrop-filter 会改变 fixed 子元素的定位基准，而手机端菜单面板
+   （.vp-nav-screen）是 .vp-nav 的 fixed 子元素。
+   -------------------------------------------------------------------------- */
+.vp-navbar {
+  backdrop-filter: blur(12px) saturate(1.5);
+  -webkit-backdrop-filter: blur(12px) saturate(1.5);
+}
+
+/* --------------------------------------------------------------------------
+   4. 正文排版
+   -------------------------------------------------------------------------- */
+.vp-doc h1 {
+  letter-spacing: -0.02em;
+}
+
+.vp-doc h2 {
+  letter-spacing: -0.01em;
+}
+
+.vp-doc p {
+  line-height: 1.75;
+}
+
+/* 正文链接：更松弛的下划线 */
+.vp-doc a {
+  text-underline-offset: 3px;
+}
+
+/* 正文图片：柔和圆角（排除合成表组件的像素图标） */
+.vp-doc :not(a) > img:not(.item-image, .output-image, .any-planks-anim) {
+  border-radius: 8px;
+}
+
+/* 引用块：保留主题的引号图标与内边距，只加品牌色竖线 */
+.vp-doc blockquote {
+  border-left: 3px solid var(--vp-c-brand-1);
+}
+
+/* 分隔线：向两端淡出的渐变 */
+.vp-doc hr {
+  margin: 24px 0;
+  border: none;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--vp-c-divider) 18%,
+    var(--vp-c-divider) 82%,
+    transparent
+  );
+}
+
+/* --------------------------------------------------------------------------
+   5. 行内代码与代码块
+   -------------------------------------------------------------------------- */
+/* 行内代码：品牌色文字 + 半透明品牌色底 */
+.vp-doc :not(pre) > code {
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+/* 代码块：卡片化 */
+.vp-doc div[class*="language-"] {
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+  box-shadow: var(--vp-shadow-1);
+}
+
+.vp-doc div[class*="language-"] code {
+  font-family: var(--vp-font-family-mono);
+}
+
+/* --------------------------------------------------------------------------
+   6. 表格：圆角卡片 + 行悬停
+   -------------------------------------------------------------------------- */
+.vp-doc table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+}
+
+.vp-doc tr {
+  background-color: transparent;
+  border-top: none;
+}
+
+.vp-doc tr:nth-child(2n) {
+  background-color: transparent;
+}
+
+.vp-doc th,
+.vp-doc td {
+  padding: 10px 16px;
+  border: none;
+  border-bottom: 1px solid var(--vp-c-divider);
+  border-right: 1px solid var(--vp-c-divider);
+}
+
+.vp-doc tr th:last-child,
+.vp-doc tr td:last-child {
+  border-right: none;
+}
+
+.vp-doc tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* 行悬停反馈 */
+.vp-doc tbody tr {
+  transition: background-color var(--vp-t-color);
+}
+
+.vp-doc tbody tr:hover {
+  background-color: var(--vp-c-brand-soft);
+}
+
+/* 圆角由首末单元格承接 */
+.vp-doc thead th:first-child {
+  border-top-left-radius: 9px;
+}
+
+.vp-doc thead th:last-child {
+  border-top-right-radius: 9px;
+}
+
+.vp-doc tbody tr:first-child td:first-child {
+  border-top-left-radius: 9px;
+}
+
+.vp-doc tbody tr:first-child td:last-child {
+  border-top-right-radius: 9px;
+}
+
+.vp-doc tbody tr:last-child td:first-child {
+  border-bottom-left-radius: 9px;
+}
+
+.vp-doc tbody tr:last-child td:last-child {
+  border-bottom-right-radius: 9px;
+}
+
+/* --------------------------------------------------------------------------
+   7. 提示容器（::: tip / warning / danger ...）：彩色描边 + 左侧竖线
+   -------------------------------------------------------------------------- */
+.vp-doc .hint-container {
+  border-radius: 10px;
+}
+
+.vp-doc .hint-container.tip,
+.vp-doc .hint-container.note {
+  border: 1px solid var(--vp-c-brand-soft);
+  border-left: 3px solid var(--vp-c-brand-1);
+}
+
+.vp-doc .hint-container.info {
+  border: 1px solid var(--vp-c-gray-soft);
+  border-left: 3px solid var(--vp-c-gray-1);
+}
+
+.vp-doc .hint-container.warning {
+  border: 1px solid var(--vp-c-yellow-soft);
+  border-left: 3px solid var(--vp-c-yellow-1);
+}
+
+.vp-doc .hint-container.danger,
+.vp-doc .hint-container.caution {
+  border: 1px solid var(--vp-c-red-soft);
+  border-left: 3px solid var(--vp-c-red-1);
+}
+
+.vp-doc .hint-container.important {
+  border: 1px solid var(--vp-c-purple-soft);
+  border-left: 3px solid var(--vp-c-purple-1);
+}
+
+.vp-doc .hint-container-title {
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   8. 首页 Hero：渐变标题 + 按钮微交互
+   -------------------------------------------------------------------------- */
+.vp-home-hero .hero-name {
+  filter: drop-shadow(0 8px 24px rgba(61, 156, 235, 0.25));
+}
+
+.vp-home-hero .vp-button.brand {
+  box-shadow: 0 8px 24px rgba(10, 103, 186, 0.35);
+  transition:
+    transform var(--vp-t-color),
+    box-shadow var(--vp-t-color),
+    background-color var(--vp-t-color);
+}
+
+.vp-home-hero .vp-button.brand:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(10, 103, 186, 0.45);
+}
+
+.vp-home-hero .vp-button.brand:active {
+  transform: translateY(0);
+}
+
+.vp-home-hero .vp-button.alt {
+  transition:
+    transform var(--vp-t-color),
+    box-shadow var(--vp-t-color),
+    background-color var(--vp-t-color),
+    border-color var(--vp-t-color);
+}
+
+.vp-home-hero .vp-button.alt:hover {
+  transform: translateY(-2px);
+}
+
+/* --------------------------------------------------------------------------
+   9. 首页特性卡片：悬浮上移 + 品牌色阴影
+   （三重类名用于覆盖主题的 scoped 样式）
+   -------------------------------------------------------------------------- */
+.vp-home-features .vp-home-feature.vp-home-feature {
+  background-color: var(--vp-c-bg-elv);
+  border-color: var(--vp-c-divider);
+  transition:
+    border-color var(--vp-t-color),
+    box-shadow var(--vp-t-color),
+    transform var(--vp-t-color);
+}
+
+.vp-home-features .vp-home-feature.vp-home-feature:hover {
+  border-color: var(--vp-c-brand-2);
+  box-shadow: var(--vp-shadow-3);
+  transform: translateY(-3px);
+}
+
+.vp-home-features .vp-home-feature .icon {
+  border-radius: 10px;
+  background-color: var(--vp-c-brand-soft);
+}
+
+/* --------------------------------------------------------------------------
+   10. 页脚
+   -------------------------------------------------------------------------- */
+.vp-footer {
+  border-top: 1px solid var(--vp-c-divider);
 }

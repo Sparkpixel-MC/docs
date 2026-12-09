@@ -23,6 +23,12 @@ import { watermarkPlugin } from '@vuepress/plugin-watermark'
 export default defineUserConfig({
   base: '/',
   lang: 'zh-CN',
+  /**
+   * “管理文档”（/admin/ 与 /en/admin/）仅为内部资料，不对外部署：
+   * 这些文件保留在仓库中，但从构建中排除，部署站点上不会出现。
+   * 如需恢复上线，删掉 '!admin/**' 与 '!en/admin/**' 两个排除模式即可。
+   */
+  pagePatterns: ['**/*.md', '!.vuepress', '!node_modules', '!admin/**', '!en/admin/**'],
   locales: {
     '/': {
       title: 'Sparkpixel Server Wiki',
@@ -38,7 +44,7 @@ export default defineUserConfig({
 
   head: [
     // 配置站点图标
-    ['link', { rel: 'icon', type: 'image/png', href: 'https://theme-plume.vuejs.press/favicon-32x32.png' }],
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/logo.svg' }],
   ],
 
 

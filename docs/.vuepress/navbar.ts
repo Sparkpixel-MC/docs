@@ -13,7 +13,6 @@ export const zhNavbar = defineNavbarConfig([
     items: [
       { text: 'Towny 插件使用指南', link: '/guide/preview/Towny/Guide-Detailed/' },
       { text: 'MCMMO 游玩说明', link: '/guide/preview/mcmmo/' },
-      { text: '管理文档', link: '/admin/' },
     ],
   },
   {
@@ -32,7 +31,6 @@ export const enNavbar = defineNavbarConfig([
     items: [
       { text: 'Towny Plugin User Guide', link: '/en/guide/preview/Towny/Guide-Detailed/' },
       { text: 'MCMMO Gameplay Guide', link: '/en/guide/preview/mcmmo/' },
-      { text: 'Admin Docs', link: '/en/admin/' },
     ],
   },
   {
@@ -43,3 +41,4 @@ export const enNavbar = defineNavbarConfig([
     ],
   },
 ])
+
