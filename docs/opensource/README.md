@@ -17,6 +17,7 @@ permalink: /opensource/
 | 项目 | 简介 | 文档 |
 | --- | --- | --- |
 | [AugmentFont-Tool](/opensource/augment-font-tool/) | 构建与维护位图字体图集的命令行工具：从 TTF/OTF 字体生成图集，并随源码变化自动补充缺失字形 | [介绍与使用指南](/opensource/augment-font-tool/) |
+| [MCSM-Auto-Deployer](/opensource/mcsm-auto-deployer/) | 面向 Minecraft 的自动部署工具：定时检查 GitHub、Modrinth、CurseForge、SpigotMC 的更新，校验后直接上传到 MCSManager 实例并重启 | [介绍与使用指南](/opensource/mcsm-auto-deployer/) |
 
 ## 参与贡献
 

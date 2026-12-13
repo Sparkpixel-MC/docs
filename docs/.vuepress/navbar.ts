@@ -20,6 +20,7 @@ export const zhNavbar = defineNavbarConfig([
     items: [
       { text: '项目列表', link: '/opensource/' },
       { text: 'AugmentFont-Tool', link: '/opensource/augment-font-tool/' },
+      { text: 'MCSM-Auto-Deployer', link: '/opensource/mcsm-auto-deployer/' },
     ],
   },
 ])
@@ -38,6 +39,7 @@ export const enNavbar = defineNavbarConfig([
     items: [
       { text: 'Projects', link: '/en/opensource/' },
       { text: 'AugmentFont-Tool', link: '/en/opensource/augment-font-tool/' },
+      { text: 'MCSM-Auto-Deployer', link: '/en/opensource/mcsm-auto-deployer/' },
     ],
   },
 ])

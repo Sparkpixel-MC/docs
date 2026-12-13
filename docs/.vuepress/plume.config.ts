@@ -64,6 +64,11 @@ const zhOpenSourceDoc = defineCollection({
       collapsed: false,
       items: [{ text: '介绍与使用指南', link: '/opensource/augment-font-tool/' }],
     },
+    {
+      text: 'MCSM-Auto-Deployer',
+      collapsed: false,
+      items: [{ text: '介绍与使用指南', link: '/opensource/mcsm-auto-deployer/' }],
+    },
   ],
   tags: true,
 })
@@ -156,6 +161,11 @@ const enOpenSourceDoc = defineCollection({
       text: 'AugmentFont-Tool',
       collapsed: false,
       items: [{ text: 'Introduction & User Guide', link: '/en/opensource/augment-font-tool/' }],
+    },
+    {
+      text: 'MCSM-Auto-Deployer',
+      collapsed: false,
+      items: [{ text: 'Introduction & User Guide', link: '/en/opensource/mcsm-auto-deployer/' }],
     },
   ],
 })

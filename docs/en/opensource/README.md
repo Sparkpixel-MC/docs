@@ -17,6 +17,7 @@ The left sidebar is organised as **project → document**: choose a project, the
 | Project | In short | Documentation |
 | --- | --- | --- |
 | [AugmentFont-Tool](/en/opensource/augment-font-tool/) | A command-line tool for building and maintaining bitmap font atlases: it renders an atlas from a TTF/OTF font and adds missing glyphs as your source code changes | [Introduction & User Guide](/en/opensource/augment-font-tool/) |
+| [MCSM-Auto-Deployer](/en/opensource/mcsm-auto-deployer/) | An automatic deployment tool for Minecraft: it checks GitHub, Modrinth, CurseForge and SpigotMC for updates on a schedule, verifies the files, uploads them to MCSManager instances and restarts | [Introduction & User Guide](/en/opensource/mcsm-auto-deployer/) |
 
 ## Contributing
 
